@@ -129,3 +129,17 @@ footer { background: var(--navy-deep); color: #c6d3e8; border-radius: 1.8rem 1.8
   .hero-bg { height: 180px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* === Quick fix 2026-11-07: layout cleanup === */
+/* Product photos fill the card; buttons line up */
+.product-card { align-items: stretch !important; text-align: center; }
+.product-img { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; padding: 0 !important; overflow: hidden; }
+.product-img img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.product-card button { margin-top: auto; }
+/* Mobile: visible burger, menu inside the screen */
+@media (max-width: 700px) {
+  #main-header, .navbar { position: relative; }
+  nav { position: static; }
+  .burger { display: flex !important; position: absolute !important; top: 18px !important; right: 16px !important; }
+  nav ul { box-sizing: border-box; width: 100% !important; left: 0 !important; right: 0 !important; }
+}
